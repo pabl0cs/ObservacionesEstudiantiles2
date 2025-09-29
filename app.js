@@ -1,6 +1,6 @@
 import express from 'express'
 import SesionRouter from './src/routes/SesionRouter.js'
-import ObservacionRouter from './src/routes/ObservacionRouter.js'
+import BuscarAlumnoRouter from './src/routes/BuscarAlumnoRouter.js'
 import handlebars from 'express-handlebars'
 import __dirname from './src/utils.js'
 import session from 'express-session'
@@ -32,7 +32,7 @@ app.engine('handlebars',handlebars.engine())
 app.set('views',`${__dirname}/views`)
 app.set('view engine','handlebars')
 
-app.use('/',SesionRouter)
-app.use('/observaciones',ObservacionRouter)
+
+app.use('/alumno', BuscarAlumnoRouter)
 
 app.listen(8085,() => {console.log(`Listen on port 8085`)})
